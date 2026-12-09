@@ -1,3 +1,4 @@
+
 package com.javis.ai.memory.entities
 
 import androidx.room.Entity
@@ -8,15 +9,15 @@ data class UserMemory(
     @PrimaryKey
     val key: String,
     val value: String,
-    val category: String = "general",
+    val category: String = CAT_GENERAL,
     val updatedAt: Long = System.currentTimeMillis()
 ) {
     companion object {
-    const val CAT_GENERAL = "general"
-    const val CAT_PREFERENCE = "preference"
-    const val CAT_PERSONAL = "personal"
-    const val CAT_ROUTINE = "routine"
-    const val CAT_CONTACT = "contact"
-    const val CAT_WEBSITE = "website"
-}
+        const val CAT_GENERAL = "general"
+        const val CAT_PREFERENCE = "preference"
+        const val CAT_PERSONAL = "personal"
+        const val CAT_ROUTINE = "routine"
+        const val CAT_CONTACT = "contact"
+        const val CAT_WEBSITE = "website"
+    }
 }
