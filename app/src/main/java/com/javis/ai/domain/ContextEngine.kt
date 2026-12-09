@@ -1,6 +1,7 @@
 package com.javis.ai.domain
 
 import android.content.Context
+import com.javis.ai.services.JavisAccessibilityService
 import android.content.IntentFilter
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
