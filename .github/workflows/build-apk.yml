@@ -16,33 +16,48 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      # 1. Download JAVIS source code
       - name: Checkout JAVIS source code
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
 
-      - name: Check Java 17
+      # 2. Select Java 17
+      - name: Select Java 17
         run: |
-          java -version
-          echo "JAVA_HOME=$JAVA_HOME" >> "$GITHUB_ENV"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          "$JAVA_HOME_17_X64/bin/java" -version
 
+      # 3. Install Gradle 8.7
       - name: Install Gradle 8.7
         run: |
           curl -fL https://services.gradle.org/distributions/gradle-8.7-bin.zip -o /tmp/gradle-8.7-bin.zip
           unzip -q /tmp/gradle-8.7-bin.zip -d "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/gradle-8.7/bin" >> "$GITHUB_PATH"
 
+      # 4. Install Android SDK
       - name: Install Android SDK packages
         run: |
           SDKMANAGER="$(find "$ANDROID_HOME" -type f -name sdkmanager 2>/dev/null | head -n 1)"
+
           if [ -z "$SDKMANAGER" ]; then
-            echo "Could not find Android SDK sdkmanager."
+            echo "Android SDK sdkmanager was not found."
             exit 1
           fi
+
           yes | "$SDKMANAGER" --licenses || true
-          "$SDKMANAGER" --install "platforms;android-34" "build-tools;34.0.0"
 
+          "$SDKMANAGER" --install \
+            "platforms;android-34" \
+            "build-tools;34.0.0"
+
+      # 5. Build JAVIS APK
       - name: Build JAVIS APK
-        run: gradle :app:assembleDebug --no-daemon --stacktrace
+        run: |
+          java -version
+          gradle --version
+          gradle :app:assembleDebug --no-daemon --stacktrace
 
+      # 6. Upload APK
       - name: Upload JAVIS APK
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
