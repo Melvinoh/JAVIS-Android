@@ -1,4 +1,4 @@
-# JAVIS — Personal AI Assistant for Android
+7# JAVIS — Personal AI Assistant for Android
 
 > "Hello. Javis online. How can I help you?"
 
@@ -172,7 +172,7 @@ MIT — feel free to fork and extend.
 
 
 
-
+hi I will contact javis into a very good ai okay thanks guys
 
 
 
