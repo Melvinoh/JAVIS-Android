@@ -169,3 +169,12 @@ app/src/main/java/com/javis/ai/
 ## License
 
 MIT — feel free to fork and extend.
+
+
+
+
+
+
+
+
+
